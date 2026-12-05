@@ -126,3 +126,27 @@ plt.show()
 
 print(df.groupby("cut")["carat"].mean().reindex(ordre_cut))
 print(df.groupby("cut")["price"].median().reindex(ordre_cut))
+
+df_1carat = df[(df["carat"] >= 0.9) & (df["carat"] <= 1.1)]
+print(df_1carat.shape)
+
+sns.boxplot(data=df_1carat, x="cut", y="price", order=ordre_cut)
+plt.title("Prix selon la taille, diamants de 0,9 à 1,1 carat")
+plt.xlabel("Taille (cut)")
+plt.ylabel("Prix (USD)")
+plt.savefig("images/prix_cut_1carat.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+sns.boxplot(data=df_1carat, x="color", y="price", order=ordre_color)
+plt.title("Prix selon la couleur, diamants de 0,9 à 1,1 carat")
+plt.xlabel("Couleur (color)")
+plt.ylabel("Prix (USD)")
+plt.savefig("images/prix_color_1carat.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+sns.boxplot(data=df_1carat, x="clarity", y="price", order=ordre_clarity)
+plt.title("Prix selon la pureté, diamants de 0,9 à 1,1 carat")
+plt.xlabel("Pureté (clarity)")
+plt.ylabel("Prix (USD)")
+plt.savefig("images/prix_clarity_1carat.png", dpi=150, bbox_inches="tight")
+plt.show()

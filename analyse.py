@@ -1,8 +1,11 @@
+from statistics import correlation
+
 import pandas as pd
 
 import matplotlib.pyplot as plt
 
 import seaborn as sns
+from numpy.ma.core import correlate
 
 pd.set_option("display.max_columns", None)
 
@@ -77,3 +80,49 @@ plt.show()
 
 print("Prix moyen :", df["price"].mean())
 print("Prix médian :", df["price"].median())
+
+sns.scatterplot(data=df, x="carat", y="price", alpha=0.3, s=10)
+plt.title("Prix selon le poids du diamant")
+plt.xlabel("poids (carats")
+plt.ylabel("[prix (USD)")
+plt.yscale("log")
+plt.savefig("images/prix_carat.png", dpi=150, bbox_inches ="tight")
+plt.show()
+
+sns.scatterplot(data=df, x="carat", y="price", alpha=0.3, s=10)
+plt.title("prix selon le poids du diamant")
+plt.xlabel("Poids (carats)")
+plt.ylabel("prix (USD)")
+plt.savefig("images/prix_carat_log.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+sns.boxplot(data=df, x="cut", y="price", order=ordre_cut)
+plt.title("Prix selon la qualite de taille")
+plt.xlabel("Taille (cut)")
+plt.ylabel("prix (USD)")
+plt.savefig("images/prix_cut.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+sns.boxplot(data=df, x="color", y="price", order=ordre_color)
+plt.title("prix selon la couleur")
+plt.xlabel("Couleur (color)")
+plt.ylabel("prix (USD)")
+plt.savefig("images/prix_color.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+sns.boxplot(data=df, x="clarity", y="price", order=ordre_clarity)
+plt.title("Prix selon la pureté")
+plt.xlabel("Pureté (clarity)")
+plt.ylabel("prix (USD)")
+plt.savefig("images/prix_clarity.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+correlation = df.corr(numeric_only=True)
+
+sns.heatmap(correlation, annot=True, fmt=".2f", cmap="coolwarm")
+plt.title("Correlation entre les variables numeriques")
+plt.savefig("images/correlation.png", dpi=150, bbox_inches="tight")
+plt.show()
+
+print(df.groupby("cut")["carat"].mean().reindex(ordre_cut))
+print(df.groupby("cut")["price"].median().reindex(ordre_cut))

@@ -77,33 +77,11 @@ Limites
 La plage de 0,9 à 1,1 carat n'est pas un poids strictement identique.
 L'analyse est descriptive : elle montre des liens entre variables, sans mesurer l'effet isolé de chacune.
 Les prix sont ceux du jeu de données, sans date ni contexte de marché.
+
+
 Technologies
 Python 3.13
 pandas
 matplotlib
 seaborn
 
-Lancer le projet
-
-
-bash
-git clone https://github.com/Tekawejulio/diamonds-eda.git
-cd diamonds-eda
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-pip install -r requirements.txt
-python analyse.py
-
-
-Structure du dépôt
-diamonds-eda/
-├── data/
-│   └── diamonds.csv
-├── images/
-├── analyse.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-Auteur
-
-Julio Nephyl Tekawe Chendjou - GitHub · LinkedIn

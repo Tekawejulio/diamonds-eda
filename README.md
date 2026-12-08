@@ -80,8 +80,34 @@ Les prix sont ceux du jeu de données, sans date ni contexte de marché.
 
 
 Technologies
+
 Python 3.13
 pandas
 matplotlib
 seaborn
+
+Lancer le projet 
+
+git clone https://github.com/Tekawejulio/diamonds-eda.git
+cd diamonds-eda
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python analyse.py
+
+Structure du dépôt
+
+diamonds-eda/
+├── data/
+│   └── diamonds.csv
+├── images/
+├── analyse.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+
+Julio Nephyl Tekawe Chendjou -
+https://www.linkedin.com/in/tekawe-chendjou-julio-nephyl-165652330?utm_source=share_via&utm_content=profile&utm_medium=member_ios
+
+
 
